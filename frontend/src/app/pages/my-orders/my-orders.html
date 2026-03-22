@@ -1,0 +1,28 @@
+<div style="min-height:100vh; background:linear-gradient(to right, #c2ffd8, #465efb); padding:40px 30px;">
+  <div style="text-align:center; margin-bottom:35px;">
+    <h1 style="color:white; font-size:42px; margin-bottom:10px;">📦 My Orders</h1>
+    <p style="color:white; font-size:20px;">Total Orders: {{ orders.length }}</p>
+  </div>
+
+  <div *ngIf="orders.length === 0"
+       style="max-width:700px; margin:40px auto; background:white; border-radius:24px; padding:40px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.18);">
+    <h2 style="margin-bottom:12px;">No orders found</h2>
+    <p style="color:#666; font-size:18px;">Create your first order from the Create Order page.</p>
+  </div>
+
+  <div *ngIf="orders.length > 0"
+       style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; max-width:1200px; margin:0 auto;">
+    <div *ngFor="let order of orders"
+         style="background:white; border-radius:24px; padding:24px; box-shadow:0 10px 25px rgba(0,0,0,0.18);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3 style="margin:0; color:#222;">Order #{{ order.orderId }}</h3>
+        <span style="background:linear-gradient(to right, #00c6ff, #0072ff); color:white; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:bold;">
+          Created
+        </span>
+      </div>
+
+      <p style="margin:8px 0; font-size:17px;"><strong>Product:</strong> {{ order.productName }}</p>
+      <p style="margin:8px 0; font-size:17px;"><strong>Quantity:</strong> {{ order.quantity }}</p>
+    </div>
+  </div>
+</div>

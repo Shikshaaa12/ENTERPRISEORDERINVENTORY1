@@ -1,0 +1,34 @@
+<div style="min-height:100vh; background:linear-gradient(135deg, #f6d365, #fda085); display:flex; align-items:center; justify-content:center; padding:40px;">
+  <div style="width:100%; max-width:520px; background:white; border-radius:28px; padding:32px; box-shadow:0 20px 45px rgba(0,0,0,0.18);">
+    <div style="text-align:center; margin-bottom:24px;">
+      <h1 style="margin:0; font-size:36px; color:#222;">🛒 Create Order</h1>
+      <p style="margin-top:10px; color:#666; font-size:17px;">
+        Place a product order with real-time stock updates
+      </p>
+    </div>
+
+    <label style="font-weight:600; color:#333;">Order ID</label>
+    <input [(ngModel)]="orderId"
+           type="number"
+           style="width:100%; padding:14px; margin:10px 0 18px; border-radius:14px; border:1px solid #ddd; font-size:15px;" />
+
+    <label style="font-weight:600; color:#333;">Product</label>
+    <select [(ngModel)]="productName"
+            style="width:100%; padding:14px; margin:10px 0 18px; border-radius:14px; border:1px solid #ddd; font-size:15px;">
+      <option *ngFor="let product of products" [value]="product.name">
+        {{ product.name }} — Stock: {{ product.stock }}
+      </option>
+    </select>
+
+    <label style="font-weight:600; color:#333;">Quantity</label>
+    <input [(ngModel)]="quantity"
+           type="number"
+           min="1"
+           style="width:100%; padding:14px; margin:10px 0 24px; border-radius:14px; border:1px solid #ddd; font-size:15px;" />
+
+    <button (click)="placeOrder()"
+            style="width:100%; padding:14px; border:none; border-radius:16px; background:linear-gradient(to right, #ff9966, #ff5e62); color:white; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 8px 20px rgba(255,94,98,0.3);">
+      Place Order
+    </button>
+  </div>
+</div>
