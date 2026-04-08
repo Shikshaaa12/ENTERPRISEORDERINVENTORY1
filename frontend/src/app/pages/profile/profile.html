@@ -1,0 +1,353 @@
+<app-navbar></app-navbar>
+ 
+<div class="profile-page">
+  <!-- =========================
+       LOGGED OUT UI
+  ========================== -->
+  <ng-container *ngIf="!isLoggedIn">
+    <div class="logged-out-header"></div>
+ 
+    <div class="logged-out-card">
+      <div class="logged-out-avatar">
+        <span>👤</span>
+      </div>
+ 
+      <button class="login-signup-btn" (click)="goToLogin()">
+        LOG IN/SIGN UP
+      </button>
+    </div>
+ 
+    <div class="guest-menu-card">
+      <div class="guest-menu-item" (click)="goToLogin()">
+        <div>
+          <h3>Orders</h3>
+          <p>Check your order status</p>
+        </div>
+        <span>›</span>
+      </div>
+ 
+      <div class="guest-menu-item" (click)="goToLogin()">
+        <div>
+          <h3>Help Center</h3>
+          <p>Help regarding your recent purchases</p>
+        </div>
+        <span>›</span>
+      </div>
+ 
+      <div class="guest-menu-item" (click)="goToLogin()">
+        <div>
+          <h3>Wishlist</h3>
+          <p>Your most loved styles</p>
+        </div>
+        <span>›</span>
+      </div>
+    </div>
+ 
+    <div class="guest-links-card">
+      <p (click)="openFaq()">FAQs</p>
+      <p (click)="openAboutUs()">ABOUT US</p>
+      <p (click)="openTerms()">TERMS OF USE</p>
+      <p (click)="openPrivacy()">PRIVACY POLICY</p>
+      <p (click)="openGrievance()">GRIEVANCE REDRESSAL</p>
+      <p (click)="openPrivacyCenter()">PRIVACY CENTER</p>
+      <p>FSSAI Food Safety Connect App</p>
+    </div>
+  </ng-container>
+ 
+  <!-- =========================
+       LOGGED IN UI
+  ========================== -->
+  <ng-container *ngIf="isLoggedIn">
+    <div class="profile-wrapper">
+      <!-- Top Profile Card -->
+      <div class="top-profile-card">
+        <div class="profile-avatar">{{ getUserInitial() }}</div>
+ 
+        <div class="profile-user-info">
+          <h1>{{ userProfile?.name || 'User' }}</h1>
+          <p>{{ userProfile?.email || loggedInEmail }}</p>
+        </div>
+      </div>
+ 
+      <!-- Shopping For You -->
+      <div class="shopping-card">
+        <h2>Shopping for you</h2>
+ 
+        <div class="shopping-users">
+          <div class="shopping-user active-user">
+            <div class="shopping-circle">{{ getUserInitial() }}</div>
+            <p>you</p>
+          </div>
+ 
+          <div class="shopping-user" (click)="goToSignup()">
+            <div class="shopping-circle add-circle">+</div>
+            <p>Add</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Details Card -->
+      <div class="details-card">
+        <div class="tabs">
+          <button
+            class="tab"
+            [class.active]="activeTab === 'basics'"
+            (click)="setActiveTab('basics')"
+          >
+            Basics
+          </button>
+ 
+          <button
+            class="tab"
+            [class.active]="activeTab === 'size'"
+            (click)="setActiveTab('size')"
+          >
+            Size Details
+          </button>
+ 
+          <button
+            class="tab"
+            [class.active]="activeTab === 'skinHair'"
+            (click)="setActiveTab('skinHair')"
+          >
+            Skin & Hair
+          </button>
+        </div>
+ 
+        <!-- Basics -->
+        <ng-container *ngIf="activeTab === 'basics'">
+          <h2>Basic Details</h2>
+ 
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" [(ngModel)]="userProfile.name" />
+            </div>
+ 
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" [(ngModel)]="userProfile.email" />
+            </div>
+ 
+            <div class="form-group">
+              <label>Phone</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.phone"
+                placeholder="Enter your phone number"
+              />
+            </div>
+ 
+            <div class="form-group">
+              <label>Gender</label>
+              <select [(ngModel)]="userProfile.gender">
+                <option value="">Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+ 
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" [(ngModel)]="userProfile.dob" />
+            </div>
+ 
+            <div class="form-group">
+              <label>Address</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.address"
+                placeholder="Enter address"
+              />
+            </div>
+ 
+            <div class="form-group">
+              <label>City</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.city"
+                placeholder="Enter city"
+              />
+            </div>
+ 
+            <div class="form-group">
+              <label>Pincode</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.pincode"
+                placeholder="Enter pincode"
+              />
+            </div>
+          </div>
+ 
+          <div class="save-btn-wrap">
+            <button class="save-profile-btn" (click)="saveProfile()">
+              Save Profile
+            </button>
+          </div>
+        </ng-container>
+ 
+        <!-- Size Details -->
+        <ng-container *ngIf="activeTab === 'size'">
+          <h2>Size Details</h2>
+ 
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Top Size</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.topSize"
+                placeholder="e.g. S, M, L"
+              />
+            </div>
+ 
+            <div class="form-group">
+              <label>Bottom Size</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.bottomSize"
+                placeholder="e.g. 28, 30, 32"
+              />
+            </div>
+ 
+            <div class="form-group">
+              <label>Shoe Size</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.shoeSize"
+                placeholder="e.g. 6, 7, 8"
+              />
+            </div>
+          </div>
+ 
+          <div class="save-btn-wrap">
+            <button class="save-profile-btn" (click)="saveProfile()">
+              Save Size Details
+            </button>
+          </div>
+        </ng-container>
+ 
+        <!-- Skin & Hair -->
+        <ng-container *ngIf="activeTab === 'skinHair'">
+          <h2>Skin & Hair</h2>
+ 
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Skin Type</label>
+              <select [(ngModel)]="userProfile.skinType">
+                <option value="">Select skin type</option>
+                <option value="Dry">Dry</option>
+                <option value="Normal">Normal</option>
+                <option value="Oily">Oily</option>
+                <option value="Combination">Combination</option>
+                <option value="Sensitive">Sensitive</option>
+              </select>
+            </div>
+ 
+            <div class="form-group">
+              <label>Hair Type</label>
+              <select [(ngModel)]="userProfile.hairType">
+                <option value="">Select hair type</option>
+                <option value="Straight">Straight</option>
+                <option value="Wavy">Wavy</option>
+                <option value="Curly">Curly</option>
+                <option value="Coily">Coily</option>
+              </select>
+            </div>
+ 
+            <div class="form-group">
+              <label>Beauty Preference</label>
+              <input
+                type="text"
+                [(ngModel)]="userProfile.beautyPreference"
+                placeholder="Enter your beauty preference"
+              />
+            </div>
+          </div>
+ 
+          <div class="save-btn-wrap">
+            <button class="save-profile-btn" (click)="saveProfile()">
+              Save Skin & Hair
+            </button>
+          </div>
+        </ng-container>
+      </div>
+ 
+      <!-- Action Card -->
+      <div class="action-card">
+        <div class="action-row" (click)="openOrders()">
+          <div>
+            <h3>My Orders</h3>
+            <p>Track, cancel and manage your orders</p>
+          </div>
+          <span>›</span>
+        </div>
+ 
+        <div class="action-row" (click)="openWishlist()">
+          <div>
+            <h3>Wishlist</h3>
+            <p>See all your saved items</p>
+          </div>
+          <span>›</span>
+        </div>
+ 
+        <div class="action-row" (click)="togglePayments()">
+          <div>
+            <h3>Payments</h3>
+            <p>Saved method</p>
+          </div>
+          <span>{{ openPayments ? '−' : '+' }}</span>
+        </div>
+ 
+        <div class="expand-box" *ngIf="openPayments">
+          <div class="settings-links">
+            <p>Saved Payment Method: {{ userProfile?.savedPaymentMethod || 'No payment method saved' }}</p>
+            <p>Wallet Balance: ₹{{ userProfile?.walletBalance || 0 }}</p>
+          </div>
+        </div>
+ 
+        <div class="action-row" (click)="toggleRewards()">
+          <div>
+            <h3>Rewards</h3>
+            <p>Your points and benefits</p>
+          </div>
+          <span>{{ openRewards ? '−' : '+' }}</span>
+        </div>
+ 
+        <div class="expand-box" *ngIf="openRewards">
+          <div class="settings-links">
+            <p>Reward Points: {{ userProfile?.rewardPoints || 0 }}</p>
+            <p>Email Notifications: {{ userProfile?.emailNotifications ? 'Enabled' : 'Disabled' }}</p>
+            <p>Order Notifications: {{ userProfile?.orderNotifications ? 'Enabled' : 'Disabled' }}</p>
+            <p>Offer Notifications: {{ userProfile?.offerNotifications ? 'Enabled' : 'Disabled' }}</p>
+          </div>
+        </div>
+ 
+        <div class="action-row" (click)="toggleSettings()">
+          <div>
+            <h3>Settings</h3>
+            <p>Manage notifications and help options</p>
+          </div>
+          <span>{{ openSettings ? '−' : '+' }}</span>
+        </div>
+ 
+        <div class="expand-box settings-links" *ngIf="openSettings">
+          <p (click)="openFaq()">FAQs</p>
+          <p (click)="openAboutUs()">ABOUT US</p>
+          <p (click)="openTerms()">TERMS OF USE</p>
+          <p (click)="openPrivacy()">PRIVACY POLICY</p>
+          <p (click)="openGrievance()">GRIEVANCE REDRESSAL</p>
+          <p (click)="openPrivacyCenter()">PRIVACY CENTER</p>
+        </div>
+      </div>
+ 
+      <!-- Logout -->
+      <div class="logout-card">
+        <button class="logout-btn" (click)="logout()">LOG OUT</button>
+        <p class="version-text">APP VERSION 4.2.0</p>
+      </div>
+    </div>
+  </ng-container>
+</div>
+ 

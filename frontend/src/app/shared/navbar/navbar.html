@@ -1,1 +1,100 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="logo-section">
+    <a routerLink="/home" class="logo">
+      <img src="/images/MPHASIS.png" alt="Mphasis Logo" />
+      <span class="brand-name">MphiKart</span>
+    </a>
+  </div>
+ 
+  <div class="nav-links">
+    <a (click)="goToHome()" routerLinkActive="active">
+      {{ 'navbar.home' | translate }}
+    </a>
+ 
+    <a (click)="goToAllProducts()" routerLinkActive="active">
+      {{ 'navbar.products' | translate }}
+    </a>
+ 
+    <a (click)="goToCategory('men')" routerLinkActive="active">
+      {{ 'navbar.men' | translate }}
+    </a>
+ 
+    <a (click)="goToCategory('women')" routerLinkActive="active">
+      {{ 'navbar.women' | translate }}
+    </a>
+ 
+    <a (click)="goToCategory('kids')" routerLinkActive="active">
+      {{ 'navbar.kids' | translate }}
+    </a>
+ 
+    <a (click)="goToCategory('beauty')" routerLinkActive="active">
+      {{ 'navbar.beauty' | translate }}
+    </a>
+ 
+    <a (click)="goToCategory('electronics')" routerLinkActive="active">
+      {{ 'navbar.electronics' | translate }}
+    </a>
+  </div>
+ 
+  <div class="search-box" (click)="stopClosing($event)">
+    <input
+      type="text"
+      [placeholder]="'navbar.search' | translate"
+      [(ngModel)]="searchText"
+      (input)="onSearchChange()"
+      (keyup.enter)="searchProducts()"
+      (blur)="clearSuggestions()"
+    />
+ 
+    <div class="suggestion-box" *ngIf="showSuggestions && suggestions.length > 0">
+      <div
+        class="suggestion-item"
+        *ngFor="let item of suggestions"
+        (click)="selectSuggestion(item)"
+      >
+        <img [src]="item.imageUrl" [alt]="item.name" />
+        <div class="suggestion-text">
+          <h4>{{ item.name }}</h4>
+          <p>{{ item.category | titlecase }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="right-links">
+    <select
+      class="language-select"
+      [ngModel]="languageService.currentLanguage"
+      (ngModelChange)="languageService.setLanguage($event)"
+    >
+      <option *ngFor="let lang of languageService.languages" [value]="lang.code">
+        {{ lang.label }}
+      </option>
+    </select>
+ 
+    <a routerLink="/profile" routerLinkActive="active" class="icon-link" title="Profile">
+      <span class="nav-icon">👤</span>
+    </a>
+ 
+    <a
+      routerLink="/wishlist"
+      routerLinkActive="active"
+      class="icon-link wishlist-link"
+      title="Wishlist"
+    >
+      <span class="nav-icon">♡</span>
+      <span class="wishlist-badge" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span>
+    </a>
+ 
+    <a
+      routerLink="/bag"
+      routerLinkActive="active"
+      class="icon-link bag-link"
+      title="Bag"
+    >
+      <span class="nav-icon">🛍</span>
+      <span class="bag-badge" *ngIf="bagCount > 0">{{ bagCount }}</span>
+    </a>
+  </div>
+</nav>
+ 

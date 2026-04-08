@@ -1,0 +1,15 @@
+<div class="toast-container" *ngIf="toastService.currentToast$ | async as toast">
+  <div class="toast" [ngClass]="toast.type">
+    <div class="toast-icon">
+      <span *ngIf="toast.type === 'success'">✓</span>
+      <span *ngIf="toast.type === 'error'">✕</span>
+      <span *ngIf="toast.type === 'info'">i</span>
+    </div>
+ 
+    <div class="toast-text">
+      {{ toast.text }}
+    </div>
+ 
+    <button class="close-btn" (click)="toastService.clear()">×</button>
+  </div>
+</div>

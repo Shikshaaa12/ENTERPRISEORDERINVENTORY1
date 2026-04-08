@@ -1,0 +1,23 @@
+<div class="admin-login-page">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+ 
+    <input
+      type="text"
+      placeholder="Username"
+      [(ngModel)]="username"
+      name="username"
+    />
+ 
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="password"
+      name="password"
+    />
+ 
+    <button type="button" (click)="login()">Login</button>
+ 
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+</div>

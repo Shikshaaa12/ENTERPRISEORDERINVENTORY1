@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+ 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+}
+ 
+body {
+  min-height: 100vh;
+}
+ 
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 35%, #ffffff 100%);
+}
+ 
+.page-content {
+  min-height: 100vh;
+}
+ 

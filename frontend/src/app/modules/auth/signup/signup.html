@@ -1,0 +1,140 @@
+<div class="signup-page">
+  <div class="signup-left">
+    <div class="brand-top" (click)="goToHome()">
+      <div class="brand-badge">STYLE • TREND • SHOP</div>
+    </div>
+ 
+    <h1>Welcome to your<br />fashion world.</h1>
+ 
+    <p class="subtitle">
+      Create your account to shop smarter, save favourites, track orders and
+      enjoy a premium shopping experience.
+    </p>
+ 
+    <div class="offer-card">
+      <div class="offer-icon">🎁</div>
+      <div>
+        <h3>Enjoy ₹300 off</h3>
+        <p>Special welcome benefit for your first order.</p>
+      </div>
+    </div>
+ 
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-icon">✨</div>
+        <div class="feature-text">Premium styles</div>
+      </div>
+ 
+      <div class="feature-box">
+        <div class="feature-icon">🚚</div>
+        <div class="feature-text">Fast delivery</div>
+      </div>
+ 
+      <div class="feature-box">
+        <div class="feature-icon">💖</div>
+        <div class="feature-text">Wishlist ready</div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="signup-right">
+    <div class="signup-card">
+      <button class="close-btn" type="button" (click)="goToHome()">×</button>
+ 
+      <div class="card-icon">🛍️</div>
+      <h2>Create Account</h2>
+      <p class="card-subtitle">Enter your details to continue shopping.</p>
+ 
+    
+ 
+      <div class="input-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          [(ngModel)]="user.name"
+          name="name"
+          placeholder="Enter your full name"
+        />
+      </div>
+ 
+      <div class="input-group">
+        <label>Email</label>
+        <input
+          type="email"
+          [(ngModel)]="user.email"
+          name="email"
+          placeholder="Enter your email"
+        />
+      </div>
+      <div class="input-group">
+  
+</div>
+ 
+ 
+      <div class="input-group">
+        <label>Password</label>
+        <div class="password-box">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="user.password"
+            name="password"
+            placeholder="Enter your password"
+          />
+          <button type="button" class="show-btn" (click)="togglePassword()">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+ 
+        <div class="strength-wrap" *ngIf="user.password">
+          <div class="strength-bars">
+            <span [class.active]="getPasswordStrength() === 'weak' || getPasswordStrength() === 'medium' || getPasswordStrength() === 'strong'"></span>
+            <span [class.active]="getPasswordStrength() === 'medium' || getPasswordStrength() === 'strong'"></span>
+            <span [class.active]="getPasswordStrength() === 'strong'"></span>
+          </div>
+          <p class="strength-text" [ngClass]="getPasswordStrength()">
+            Password must contain at least 8 characters, uppercase, lowercase,
+            number and special character.
+          </p>
+        </div>
+      </div>
+ 
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <div class="password-box">
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Retype your password"
+          />
+          <button type="button" class="show-btn" (click)="toggleConfirmPassword()">
+            {{ showConfirmPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+ 
+      <label class="terms-row">
+        <input type="checkbox" [(ngModel)]="acceptTerms" name="acceptTerms" />
+        <span>By continuing, you agree to our Terms of Use and Privacy Policy.</span>
+      </label>
+ 
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+ 
+      <button
+        class="signup-btn"
+        type="button"
+        (click)="signupUser()"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Creating Account...' : 'Sign Up' }}
+      </button>
+ 
+      <div class="divider">OR</div>
+ 
+      <p class="login-text">
+        Already have an account?
+        <span (click)="goToLogin()">Login</span>
+      </p>
+    </div>
+  </div>
+</div>

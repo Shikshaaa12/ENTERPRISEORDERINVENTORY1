@@ -1,0 +1,93 @@
+<app-navbar></app-navbar>
+ 
+<div class="product-details-page" *ngIf="product">
+  <button class="back-btn" (click)="goBack()">← Back to Products</button>
+ 
+  <div class="details-card">
+    <div class="image-section">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+      <span class="deal-badge">Negotiable</span>
+    </div>
+ 
+    <div class="info-section">
+      <p class="category">{{ product.category | titlecase }}</p>
+      <h1>{{ product.name }}</h1>
+ 
+      <p class="price">
+        ₹{{ product.bargainAppliedPrice || product.price }}
+        <span class="original-price" *ngIf="product.bargainAppliedPrice">
+          ₹{{ product.price }}
+        </span>
+      </p>
+ 
+      <p class="desc">
+        Explore this product in a dedicated detail view, select size, bargain for a better price, add it to wishlist, or add it directly to your bag.
+      </p>
+ 
+      <div class="size-section" *ngIf="product.sizes?.length">
+        <p class="size-label">Select Size</p>
+        <div class="size-buttons">
+          <button
+            type="button"
+            class="size-btn"
+            *ngFor="let size of product.sizes"
+            [class.active]="product.selectedSize === size"
+            (click)="selectSize(size)"
+          >
+            {{ size }}
+          </button>
+        </div>
+      </div>
+ 
+      <div class="offer-box">
+        <div class="offer-header">
+          <h4>Bhaiya shi shi lgao</h4>
+          <span class="offer-range">
+            Try between ₹{{ getMinimumOffer() }} and ₹{{ getBestOffer() }}
+          </span>
+        </div>
+ 
+        <div class="offer-input-row single-input-row">
+          <input
+            type="number"
+            [(ngModel)]="product.bargainInput"
+            placeholder="Enter your amount"
+          />
+          <button type="button" class="apply-btn" (click)="applyBargain()">
+            Apply
+          </button>
+        </div>
+ 
+        <p
+          class="offer-message"
+          *ngIf="product.bargainMessage"
+          [ngClass]="product.bargainMessageType"
+        >
+          {{ product.bargainMessage }}
+        </p>
+ 
+        <div class="counter-offer-box" *ngIf="product.counterOfferPrice">
+          <span>Seller counter offer: ₹{{ product.counterOfferPrice }}</span>
+          <button type="button" class="accept-btn" (click)="acceptCounterOffer()">
+            Accept
+          </button>
+        </div>
+ 
+        <button type="button" class="reset-offer-btn" (click)="resetBargain()">
+          Reset Offer
+        </button>
+      </div>
+ 
+      <div class="action-buttons">
+        <button type="button" class="wishlist-btn" (click)="addToWishlist()">
+          ♡ Wishlist
+        </button>
+ 
+        <button type="button" class="bag-btn" (click)="addToBag()">
+          {{ product.bargainAppliedPrice ? ('Add at ₹' + product.bargainAppliedPrice) : 'Add to Bag' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ 

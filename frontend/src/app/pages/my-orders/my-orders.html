@@ -1,28 +1,172 @@
-<div style="min-height:100vh; background:linear-gradient(to right, #c2ffd8, #465efb); padding:40px 30px;">
-  <div style="text-align:center; margin-bottom:35px;">
-    <h1 style="color:white; font-size:42px; margin-bottom:10px;">📦 My Orders</h1>
-    <p style="color:white; font-size:20px;">Total Orders: {{ orders.length }}</p>
+<app-navbar></app-navbar>
+ 
+<div class="orders-page">
+  <div class="orders-header">
+    <h2>My Orders</h2>
+    <p *ngIf="orders.length > 0">{{ orders.length }} order(s) found</p>
   </div>
-
-  <div *ngIf="orders.length === 0"
-       style="max-width:700px; margin:40px auto; background:white; border-radius:24px; padding:40px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.18);">
-    <h2 style="margin-bottom:12px;">No orders found</h2>
-    <p style="color:#666; font-size:18px;">Create your first order from the Create Order page.</p>
+ 
+  <div class="empty-orders" *ngIf="orders.length === 0">
+    <h3>No orders yet</h3>
+    <p>Your placed orders will appear here.</p>
   </div>
-
-  <div *ngIf="orders.length > 0"
-       style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; max-width:1200px; margin:0 auto;">
-    <div *ngFor="let order of orders"
-         style="background:white; border-radius:24px; padding:24px; box-shadow:0 10px 25px rgba(0,0,0,0.18);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-        <h3 style="margin:0; color:#222;">Order #{{ order.orderId }}</h3>
-        <span style="background:linear-gradient(to right, #00c6ff, #0072ff); color:white; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:bold;">
-          Created
+ 
+  <div class="orders-list" *ngIf="orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders; let i = index">
+      <div class="order-top">
+        <div>
+          <h3>Order ID: {{ order.id }}</h3>
+          <p class="order-date">Placed on {{ order.orderDate }}</p>
+        </div>
+ 
+        <div class="order-summary">
+          <p><strong>Total Items:</strong> {{ getTotalItems(order) }}</p>
+          <p><strong>Total Amount:</strong> ₹ {{ order.totalAmount }}</p>
+          <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+        </div>
+      </div>
+ 
+      <div class="status-row">
+        <span class="status-chip" [ngClass]="getStatusClass(order.status)">
+          {{ order.status }}
+        </span>
+ 
+        <span
+          class="delivery-text"
+          *ngIf="
+            order.status !== 'Cancelled' &&
+            order.status !== 'Return Requested' &&
+            order.status !== 'Returned'
+          "
+        >
+          Estimated delivery by {{ order.estimatedDelivery }}
         </span>
       </div>
-
-      <p style="margin:8px 0; font-size:17px;"><strong>Product:</strong> {{ order.productName }}</p>
-      <p style="margin:8px 0; font-size:17px;"><strong>Quantity:</strong> {{ order.quantity }}</p>
+ 
+      <div class="timeline" *ngIf="order.status !== 'Cancelled' && order.status !== 'Returned'">
+        <div class="step active">
+          <div class="dot"></div>
+          <span>Placed</span>
+        </div>
+ 
+        <div class="line"></div>
+ 
+        <div
+          class="step"
+          [class.active]="
+            order.status === 'Shipped' ||
+            order.status === 'Delivered' ||
+            order.status === 'Exchange Requested' ||
+            order.status === 'Exchange Approved' ||
+            order.status === 'Return Requested'
+          "
+        >
+          <div class="dot"></div>
+          <span>Shipped</span>
+        </div>
+ 
+        <div class="line"></div>
+ 
+        <div
+          class="step"
+          [class.active]="
+            order.status === 'Delivered' ||
+            order.status === 'Exchange Requested' ||
+            order.status === 'Exchange Approved' ||
+            order.status === 'Return Requested'
+          "
+        >
+          <div class="dot"></div>
+          <span>Delivered</span>
+        </div>
+      </div>
+ 
+      <div class="status-note cancelled-info" *ngIf="order.status === 'Cancelled'">
+        <p><strong>Cancelled on:</strong> {{ order.cancelledAt }}</p>
+        <p><strong>Reason:</strong> {{ order.cancellationReason }}</p>
+      </div>
+ 
+      <div class="status-note exchange-info" *ngIf="order.status === 'Exchange Requested' || order.status === 'Exchange Approved'">
+        <p *ngIf="order.exchangedAt"><strong>Exchange requested on:</strong> {{ order.exchangedAt }}</p>
+        <p><strong>Reason:</strong> {{ order.exchangeReason }}</p>
+      </div>
+ 
+      <div class="status-note return-info" *ngIf="order.status === 'Return Requested' || order.status === 'Returned'">
+        <p *ngIf="order.returnedAt"><strong>Return requested on:</strong> {{ order.returnedAt }}</p>
+        <p><strong>Reason:</strong> {{ order.returnReason }}</p>
+      </div>
+ 
+      <div class="window-banner" *ngIf="canExchangeOrReturn(order)">
+        <span>Exchange/Return window open</span>
+        <strong>{{ getRemainingWindowDays(order) }} day(s) left</strong>
+      </div>
+ 
+      <div class="items-list">
+        <div class="order-item" *ngFor="let item of order.items">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+ 
+          <div class="item-info">
+            <h4>{{ item.name }}</h4>
+            <p>₹ {{ item.price }}</p>
+            <p>Qty: {{ item.quantity || 1 }}</p>
+            <p *ngIf="item.selectedSize">Size: {{ item.selectedSize }}</p>
+            <p class="item-category">Category: {{ item.category }}</p>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="actions" *ngIf="canCancel(order)">
+        <button class="cancel-btn" (click)="openCancelBox(i)">Cancel Order</button>
+      </div>
+ 
+      <div class="actions delivered-actions" *ngIf="canExchangeOrReturn(order)">
+        <button class="exchange-btn" (click)="openExchangeBox(i)">Exchange</button>
+        <button class="return-btn" (click)="openReturnBox(i)">Return</button>
+      </div>
+ 
+      <div class="action-box" *ngIf="selectedCancelIndex === i && canCancel(order)">
+        <label>Reason for cancellation</label>
+        <textarea
+          [(ngModel)]="cancelReason"
+          rows="3"
+          placeholder="Enter cancellation reason"
+        ></textarea>
+ 
+        <div class="action-buttons">
+          <button class="secondary-btn" (click)="closeAllActionBoxes()">Close</button>
+          <button class="confirm-btn" (click)="cancelOrder(i)">Confirm Cancel</button>
+        </div>
+      </div>
+ 
+      <div class="action-box exchange-box" *ngIf="selectedExchangeIndex === i && canExchangeOrReturn(order)">
+        <label>Reason for exchange</label>
+        <textarea
+          [(ngModel)]="exchangeReason"
+          rows="3"
+          placeholder="Enter exchange reason"
+        ></textarea>
+ 
+        <div class="action-buttons">
+          <button class="secondary-btn" (click)="closeAllActionBoxes()">Close</button>
+          <button class="exchange-confirm-btn" (click)="exchangeOrder(i)">Confirm Exchange</button>
+        </div>
+      </div>
+ 
+      <div class="action-box return-box" *ngIf="selectedReturnIndex === i && canExchangeOrReturn(order)">
+        <label>Reason for return</label>
+        <textarea
+          [(ngModel)]="returnReason"
+          rows="3"
+          placeholder="Enter return reason"
+        ></textarea>
+ 
+        <div class="action-buttons">
+          <button class="secondary-btn" (click)="closeAllActionBoxes()">Close</button>
+          <button class="return-confirm-btn" (click)="returnOrder(i)">Confirm Return</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+ 

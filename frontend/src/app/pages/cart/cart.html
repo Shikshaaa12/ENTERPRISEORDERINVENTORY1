@@ -1,0 +1,340 @@
+<app-navbar></app-navbar>
+ 
+<div class="cart-page">
+  <div class="cart-header">
+    <div>
+      <h1>My Bag</h1>
+      <p *ngIf="cartItems.length > 0">{{ cartItems.length }} item(s) in your bag</p>
+    </div>
+  </div>
+ 
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    <div class="empty-icon">🛍️</div>
+    <h2>Your bag is empty</h2>
+    <p>Add something stylish to continue shopping.</p>
+  </div>
+ 
+  <div class="cart-layout" *ngIf="cartItems.length > 0">
+    <div class="cart-items">
+      <div class="cart-card" *ngFor="let item of cartItems; let i = index">
+        <div class="product-image">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+        </div>
+ 
+        <div class="product-details">
+          <div class="top-row">
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p class="category">Category: {{ item.category }}</p>
+            </div>
+            <p class="price">₹ {{ item.price || item.item_price }}</p>
+          </div>
+ 
+          <div class="meta-row">
+            <div
+              class="size-section"
+              *ngIf="item.sizes && item.sizes.length > 0"
+            >
+              <label>Size</label>
+              <select
+                [ngModel]="item.selectedSize || item.sizes[0]"
+                (ngModelChange)="changeSize(item, $event)"
+              >
+                <option *ngFor="let size of item.sizes" [value]="size">
+                  {{ size }}
+                </option>
+              </select>
+            </div>
+ 
+            <div class="quantity-box">
+              <label>Quantity</label>
+              <div class="quantity-row">
+                <button class="qty-btn" (click)="decreaseQuantity(item)">−</button>
+                <span class="qty-value">{{ item.quantity || 1 }}</span>
+                <button class="qty-btn" (click)="increaseQuantity(item)">+</button>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="action-row">
+            <button class="remove-btn" (click)="removeItem(i)">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="price-panel">
+      <div class="summary-card">
+        <div class="summary-top">
+          <h2>Price Details</h2>
+          <span class="recommended-badge">Secure Checkout</span>
+        </div>
+ 
+        <div class="price-line">
+          <span>Total Items</span>
+          <span>{{ cartItems.length }}</span>
+        </div>
+ 
+        <div class="price-line">
+          <span>Subtotal</span>
+          <span>₹ {{ totalAmount }}</span>
+        </div>
+        <div class="coupon-box">
+          <p class="coupon-hint">Try: SAVE10, FLAT200, WELCOME15</p>
+ 
+  <label>Coupon Code</label>
+  <div class="coupon-row">
+    <input
+      type="text"
+      [(ngModel)]="couponCode"
+      placeholder="Enter coupon code"
+    />
+    <button type="button" class="apply-btn" (click)="applyCoupon()">Apply</button>
+  </div>
+ 
+  <div
+    class="coupon-message"
+    *ngIf="couponMessage"
+    [class.success]="couponMessageType === 'success'"
+    [class.error]="couponMessageType === 'error'"
+  >
+    {{ couponMessage }}
+  </div>
+ 
+  <div class="applied-coupon" *ngIf="appliedCoupon">
+    <span>Applied: <strong>{{ appliedCoupon }}</strong></span>
+    <button type="button" class="remove-coupon-btn" (click)="removeCoupon()">Remove</button>
+  </div>
+</div>
+ 
+ 
+        <div class="price-line">
+          <span>Delivery</span>
+          <span class="free-delivery">FREE</span>
+        </div>
+ <div class="price-line" *ngIf="discountAmount > 0">
+  <span>Discount</span>
+  <span class="discount">- ₹ {{ discountAmount }}</span>
+</div>
+ 
+        <div class="price-line total">
+          <span>Total Amount</span>
+          <span>₹ {{ finalAmount }}</span>
+        </div>
+ 
+        <button class="place-order-btn" (click)="placeOrder()">
+          Proceed to Payment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="payment-overlay" *ngIf="showPaymentOptions">
+  <div class="payment-modal">
+    <div class="payment-header">
+      <div>
+        <h2>Choose Payment Method</h2>
+        <p>Complete your order securely</p>
+      </div>
+      <button class="close-btn" (click)="showPaymentOptions = false">×</button>
+    </div>
+ 
+    <div class="payment-method-tabs">
+      <button
+        [class.active]="selectedPaymentMethod === 'upi'"
+        (click)="selectPaymentMethod('upi')"
+      >
+        <span>UPI</span>
+        <small>Recommended</small>
+      </button>
+ 
+      <button
+        [class.active]="selectedPaymentMethod === 'credit-card'"
+        (click)="selectPaymentMethod('credit-card')"
+      >
+        Credit Card
+      </button>
+ 
+      <button
+        [class.active]="selectedPaymentMethod === 'debit-card'"
+        (click)="selectPaymentMethod('debit-card')"
+      >
+        Debit Card
+      </button>
+ 
+      <button
+        [class.active]="selectedPaymentMethod === 'cod'"
+        (click)="selectPaymentMethod('cod')"
+      >
+        Cash on Delivery
+      </button>
+    </div>
+ 
+    <div class="payment-body">
+      <div class="payment-block" *ngIf="selectedPaymentMethod === 'upi'">
+        <div class="block-title-row">
+          <h3>Pay by any UPI app</h3>
+          <span class="recommended-badge">Fastest</span>
+        </div>
+ 
+        <div class="upi-app-grid">
+          <button
+            class="upi-app-btn"
+            [class.active]="selectedUpiApp === 'Google Pay'"
+            (click)="selectUpiApp('Google Pay')"
+          >
+            <span class="upi-icon gpay">G</span>
+            <span>Google Pay</span>
+          </button>
+ 
+          <button
+            class="upi-app-btn"
+            [class.active]="selectedUpiApp === 'PhonePe'"
+            (click)="selectUpiApp('PhonePe')"
+          >
+            <span class="upi-icon phonepe">P</span>
+            <span>PhonePe</span>
+          </button>
+ 
+          <button
+            class="upi-app-btn"
+            [class.active]="selectedUpiApp === 'Paytm'"
+            (click)="selectUpiApp('Paytm')"
+          >
+            <span class="upi-icon paytm">₹</span>
+            <span>Paytm</span>
+          </button>
+ 
+          <button
+            class="upi-app-btn"
+            [class.active]="selectedUpiApp === 'BHIM'"
+            (click)="selectUpiApp('BHIM')"
+          >
+            <span class="upi-icon bhim">B</span>
+            <span>BHIM</span>
+          </button>
+        </div>
+ 
+        <label>Enter UPI ID</label>
+        <input
+          type="text"
+          [(ngModel)]="upiId"
+          placeholder="example@upi"
+          [class.invalid]="isFieldInvalid('upiId')"
+          (blur)="markTouched('upiId')"
+          (input)="validateField('upiId')"
+        />
+        <small class="error-text" *ngIf="isFieldInvalid('upiId')">
+          {{ errors.upiId }}
+        </small>
+      </div>
+ 
+      <div
+        class="payment-block"
+        *ngIf="selectedPaymentMethod === 'credit-card' || selectedPaymentMethod === 'debit-card'"
+      >
+        <div class="card-preview">
+          <div class="card-chip"></div>
+          <div class="card-type">{{ getCardType() }}</div>
+          <div class="card-number-preview">
+            {{ cardNumber || 'XXXX XXXX XXXX XXXX' }}
+          </div>
+          <div class="card-bottom">
+            <span>{{ cardHolderName || 'CARD HOLDER NAME' }}</span>
+            <span>{{ expiryDate || 'MM/YY' }}</span>
+          </div>
+        </div>
+ 
+        <label>Card Number</label>
+        <input
+          type="text"
+          [(ngModel)]="cardNumber"
+          placeholder="1234 5678 9012 3456"
+          [class.invalid]="isFieldInvalid('cardNumber')"
+          (blur)="markTouched('cardNumber')"
+          (input)="formatCardNumber()"
+        />
+        <small class="error-text" *ngIf="isFieldInvalid('cardNumber')">
+          {{ errors.cardNumber }}
+        </small>
+ 
+        <label>Name on Card</label>
+        <input
+          type="text"
+          [(ngModel)]="cardHolderName"
+          placeholder="Enter full name"
+          [class.invalid]="isFieldInvalid('cardHolderName')"
+          (blur)="markTouched('cardHolderName')"
+          (input)="validateField('cardHolderName')"
+        />
+        <small class="error-text" *ngIf="isFieldInvalid('cardHolderName')">
+          {{ errors.cardHolderName }}
+        </small>
+ 
+        <div class="row-fields">
+          <div class="field-group">
+            <label>Expiry</label>
+            <input
+              type="text"
+              [(ngModel)]="expiryDate"
+              placeholder="MM/YY"
+              [class.invalid]="isFieldInvalid('expiryDate')"
+              (blur)="markTouched('expiryDate')"
+              (input)="formatExpiryDate()"
+            />
+            <small class="error-text" *ngIf="isFieldInvalid('expiryDate')">
+              {{ errors.expiryDate }}
+            </small>
+          </div>
+ 
+          <div class="field-group">
+            <label>CVV</label>
+            <input
+              type="password"
+              [(ngModel)]="cvv"
+              placeholder="123"
+              [class.invalid]="isFieldInvalid('cvv')"
+              (blur)="markTouched('cvv')"
+              (input)="formatCvv()"
+            />
+            <small class="error-text" *ngIf="isFieldInvalid('cvv')">
+              {{ errors.cvv }}
+            </small>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="payment-block" *ngIf="selectedPaymentMethod === 'cod'">
+        <div class="payment-info-box success-box">
+          Cash on Delivery is available for this order.
+        </div>
+ 
+        <div class="cod-note">
+          <strong>Note:</strong> Please keep exact cash ready at the time of delivery.
+        </div>
+      </div>
+    </div>
+ 
+    <div class="payment-footer">
+      <button class="secondary-btn" (click)="showPaymentOptions = false">
+        Cancel
+      </button>
+ 
+      <button
+        class="confirm-btn"
+        [disabled]="isProcessingPayment"
+        (click)="confirmOrder()"
+      >
+        <span class="spinner" *ngIf="isProcessingPayment"></span>
+        {{ paymentButtonText }}
+      </button>
+      
+ 
+    </div>
+  </div>
+</div>
+ <app-auth-required-popup
+  *ngIf="showAuthPopup"
+  (closePopup)="closeAuthPopup()">
+</app-auth-required-popup>

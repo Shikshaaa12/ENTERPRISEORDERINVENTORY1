@@ -1,0 +1,194 @@
+<div class="admin-dashboard">
+  <div class="top-bar">
+    <h1>Admin Dashboard</h1>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+ 
+  <div class="dashboard-grid">
+    <div class="form-card">
+      <h2>{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+ 
+      <div class="form-group">
+        <label>Product ID</label>
+        <input type="number" [(ngModel)]="product.id" placeholder="Enter product id" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" [(ngModel)]="product.name" placeholder="Enter product name" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="text" [(ngModel)]="product.imageUrl" placeholder="Enter image url" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Price</label>
+        <input type="number" [(ngModel)]="product.price" placeholder="Enter price" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Sizes (comma separated)</label>
+        <input type="text" [(ngModel)]="sizesInput" placeholder="S, M, L or 6, 7, 8" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Category</label>
+        <input
+          type="text"
+          [(ngModel)]="product.category"
+          placeholder="men / women / kids / beauty / electronics"
+        />
+      </div>
+ 
+      <div class="form-actions">
+        <button class="primary-btn" (click)="saveProduct()">
+          {{ isEditMode ? 'Update Product' : 'Add Product' }}
+        </button>
+        <button class="secondary-btn" (click)="resetForm()">Reset</button>
+      </div>
+    </div>
+ 
+    <div class="products-card">
+      <h2>Products</h2>
+ 
+      <div class="product-list" *ngIf="products.length > 0; else noProducts">
+        <div class="product-item" *ngFor="let item of products">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+ 
+          <div class="product-info">
+            <h3>{{ item.name }}</h3>
+            <p><strong>ID:</strong> {{ item.id }}</p>
+            <p><strong>Price:</strong> ₹ {{ item.price }}</p>
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p *ngIf="item.sizes?.length"><strong>Sizes:</strong> {{ item.sizes?.join(', ') }}</p>
+          </div>
+ 
+          <div class="product-actions">
+            <button class="edit-btn" (click)="editProduct(item)">Edit</button>
+            <button class="delete-btn" (click)="deleteProduct(item.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+ 
+      <ng-template #noProducts>
+        <div class="empty-state">No products found.</div>
+      </ng-template>
+    </div>
+  </div>
+ 
+  <div class="admin-orders-section">
+    <div class="section-header">
+      <h2>Orders Management</h2>
+      <p *ngIf="orders.length > 0">{{ orders.length }} order(s)</p>
+    </div>
+ 
+    <div class="no-orders" *ngIf="orders.length === 0">
+      No orders found.
+    </div>
+ 
+    <div class="admin-order-card" *ngFor="let order of orders; let i = index">
+      <div class="admin-order-top">
+        <div>
+          <h3>Order ID: {{ order.id }}</h3>
+          <p>Placed on {{ order.orderDate }}</p>
+        </div>
+ 
+        <div class="admin-order-summary">
+          <p><strong>Total Items:</strong> {{ getOrderTotalItems(order) }}</p>
+          <p><strong>Total Amount:</strong> ₹ {{ order.totalAmount }}</p>
+          <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+        </div>
+      </div>
+ 
+      <div class="admin-status-row">
+        <span class="order-status-chip" [ngClass]="getOrderStatusClass(order.status)">
+          {{ order.status }}
+        </span>
+      </div>
+ 
+      <div class="admin-items-list">
+        <div class="admin-item" *ngFor="let item of order.items">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+ 
+          <div class="admin-item-info">
+            <h4>{{ item.name }}</h4>
+            <p>₹ {{ item.price }}</p>
+            <p>Qty: {{ item.quantity || 1 }}</p>
+            <p *ngIf="item.selectedSize">Size: {{ item.selectedSize }}</p>
+            <p>Category: {{ item.category }}</p>
+          </div>
+        </div>
+      </div>
+ 
+      <div *ngIf="order.exchangeRequestedOn || order.exchangeReason" class="request-info">
+        <p *ngIf="order.exchangeRequestedOn">
+          <strong>Exchange requested on:</strong> {{ order.exchangeRequestedOn }}
+        </p>
+        <p *ngIf="order.exchangeReason">
+          <strong>Exchange reason:</strong> {{ order.exchangeReason }}
+        </p>
+      </div>
+ 
+      <div *ngIf="order.returnRequestedOn || order.returnReason" class="request-info">
+        <p *ngIf="order.returnRequestedOn">
+          <strong>Return requested on:</strong> {{ order.returnRequestedOn }}
+        </p>
+        <p *ngIf="order.returnReason">
+          <strong>Return reason:</strong> {{ order.returnReason }}
+        </p>
+      </div>
+ 
+      <div class="admin-order-actions">
+        <button
+          class="ship-btn"
+          *ngIf="order.status === 'Placed'"
+          (click)="markOrderAsShipped(i)"
+        >
+          Mark as Shipped
+        </button>
+ 
+        <button
+          class="deliver-btn"
+          *ngIf="order.status === 'Shipped'"
+          (click)="markOrderAsDelivered(i)"
+        >
+          Mark as Delivered
+        </button>
+ 
+        <button
+          class="exchange-approve-btn"
+          *ngIf="order.status === 'Exchange Requested'"
+          (click)="approveExchange(i)"
+        >
+          Approve Exchange
+        </button>
+ 
+        <button
+          class="return-approve-btn"
+          *ngIf="order.status === 'Return Requested'"
+          (click)="approveReturn(i)"
+        >
+          Approve Return
+        </button>
+ 
+        <span class="done-label" *ngIf="order.status === 'Delivered'">
+          Delivered
+        </span>
+ 
+        <span class="cancelled-label" *ngIf="order.status === 'Cancelled'">
+          Cancelled
+        </span>
+ 
+        <span class="done-label" *ngIf="order.status === 'Exchange Approved'">
+          Exchange Approved
+        </span>
+ 
+        <span class="done-label" *ngIf="order.status === 'Returned'">
+          Returned
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+ 
+<div class="success-page" *ngIf="orderData">
+  <div class="success-card">
+ 
+    <div class="success-top">
+      <div class="checkmark-circle">
+        <div class="checkmark">✓</div>
+      </div>
+ 
+      <h1>Order Placed Successfully</h1>
+      <p class="sub-text">Your order has been confirmed and is now being processed.</p>
+    </div>
+ 
+    <div class="order-highlight">
+      <div class="highlight-box">
+        <span class="label">Order ID</span>
+        <span class="value order-id">{{ orderData.id }}</span>
+      </div>
+ 
+      <div class="highlight-box">
+        <span class="label">Total Amount</span>
+        <span class="value">₹ {{ orderData.totalAmount }}</span>
+      </div>
+ 
+      <div class="highlight-box">
+        <span class="label">Payment Method</span>
+        <span class="value">{{ orderData.paymentMethod }}</span>
+      </div>
+ 
+      <div class="highlight-box">
+        <span class="label">Order Date</span>
+        <span class="value">{{ orderData.orderDate }}</span>
+      </div>
+    </div>
+ 
+    <div class="delivery-box">
+      <h3>Estimated Delivery</h3>
+      <p>{{ orderData.estimatedDelivery }}</p>
+    </div>
+ 
+    <div class="timeline-section">
+      <h3>Order Status</h3>
+ 
+      <div class="timeline">
+        <div class="timeline-step" *ngFor="let step of timelineSteps">
+          <div class="step-icon" [ngClass]="step.status">
+            <span *ngIf="step.status === 'done'">✓</span>
+            <span *ngIf="step.status === 'active'">●</span>
+            <span *ngIf="step.status === 'upcoming'">○</span>
+          </div>
+          <p [ngClass]="step.status">{{ step.title }}</p>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="ordered-items" *ngIf="orderData.items?.length">
+      <h3>Items in this Order</h3>
+ 
+      <div class="item-card" *ngFor="let item of orderData.items">
+        <img [src]="item.imageUrl" [alt]="item.name" />
+ 
+        <div class="item-details">
+          <h4>{{ item.name }}</h4>
+          <p>₹ {{ item.price }}</p>
+          <p>Qty: {{ item.quantity || 1 }}</p>
+          <p *ngIf="item.selectedSize">Size: {{ item.selectedSize }}</p>
+        </div>
+      </div>
+    </div>
+ 
+    <p class="redirect-text">
+      Redirecting to home in <span class="count-number">{{ countdown }}</span> seconds...
+    </p>
+ 
+    <div class="buttons">
+      <button class="home-btn" (click)="goHome()">Go to Home</button>
+      <button class="orders-btn" (click)="viewOrders()">View Orders</button>
+    </div>
+ 
+  </div>
+</div>
+ 

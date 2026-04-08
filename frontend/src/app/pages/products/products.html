@@ -1,21 +1,114 @@
-<div style="padding:20px; background:linear-gradient(to right, #00c6ff, #0072ff); min-height:100vh;">
-  <h1 style="color:white; text-align:center;">🛍️ Products</h1>
-  <p style="color:white; text-align:center;">Count: {{ products.length }}</p>
-
-  <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:20px;">
-    <div *ngFor="let p of products"
-         style="background:white; padding:20px; border-radius:15px; width:260px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-
-      <img [src]="p.imageUrl || 'https://via.placeholder.com/200'"
-           style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
-
-      <h3>{{ p.name }}</h3>
-      <p>💰 ₹ {{ p.price }}</p>
-      <p>📦 Stock: {{ p.stock }}</p>
-
-      <button style="background:#0072ff; color:white; border:none; padding:10px; width:100%; border-radius:10px;">
-        Buy Now
-      </button>
+<app-navbar></app-navbar>
+ 
+<div class="products-page">
+  <div class="page-header">
+    <h2>Products</h2>
+    <p>Discover stylish products and grab the best deal.</p>
+  </div>
+ 
+  <div class="filters-section">
+    <div class="filter-box">
+      <label>Category</label>
+      <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+        <option value="">All</option>
+        <option value="men">Men</option>
+        <option value="women">Women</option>
+        <option value="kids">Kids</option>
+        <option value="beauty">Beauty</option>
+        <option value="electronics">Electronics</option>
+      </select>
+    </div>
+ 
+    <div class="filter-box">
+      <label>Search</label>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchInput()"
+        placeholder="Search products"
+      />
+    </div>
+ 
+    <div class="filter-box">
+      <label>Price</label>
+      <select [(ngModel)]="priceFilter" (change)="onPriceChange()">
+        <option value="">All Prices</option>
+        <option value="below500">Below ₹500</option>
+        <option value="500to1000">₹500 - ₹1000</option>
+        <option value="1000to2000">₹1000 - ₹2000</option>
+        <option value="above2000">Above ₹2000</option>
+      </select>
     </div>
   </div>
+ 
+  <div class="clear-filter-row">
+    <button type="button" class="clear-filter-btn" (click)="clearAllFilters()">
+      Clear Filters
+    </button>
+  </div>
+ 
+  <div class="product-grid" *ngIf="filteredProducts.length > 0; else noProducts">
+    <div class="card" *ngFor="let item of filteredProducts">
+      <a class="product-link" [routerLink]="['/product', item.id]">
+        <div class="image-box">
+          <img [src]="item.imageUrl" [alt]="item.name" />
+          <span class="deal-badge">Negotiable</span>
+        </div>
+      </a>
+ 
+      <div class="card-body">
+        <a class="product-title-link" [routerLink]="['/product', item.id]">
+          <h3>{{ item.name }}</h3>
+        </a>
+ 
+        <p class="price">
+          ₹{{ item.bargainAppliedPrice || item.price }}
+          <span class="original-price" *ngIf="item.bargainAppliedPrice">
+            ₹{{ item.price }}
+          </span>
+        </p>
+ 
+        <p class="category">Category: {{ item.category }}</p>
+ 
+        <div class="size-section" *ngIf="item.sizes?.length">
+          <p class="size-label">Select Size</p>
+          <div class="size-buttons">
+            <button
+              type="button"
+              class="size-btn"
+              *ngFor="let size of item.sizes"
+              [class.active]="item.selectedSize === size"
+              (click)="selectSize(item, size)"
+            >
+              {{ size }}
+            </button>
+          </div>
+        </div>
+ 
+        <div class="negotiation-row">
+          <a class="negotiation-btn" [routerLink]="['/product', item.id]">
+            Open Negotiation
+          </a>
+        </div>
+ 
+        <div class="action-buttons">
+          <button type="button" class="wishlist-btn" (click)="addToWishlist(item)">
+            ♡ Wishlist
+          </button>
+ 
+          <button type="button" class="bag-btn" (click)="addToBag(item)">
+            {{ item.bargainAppliedPrice ? ('Add at ₹' + item.bargainAppliedPrice) : 'Add to Bag' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <ng-template #noProducts>
+    <div class="empty-result">
+      <h3>No products found</h3>
+      <p>Try changing the search or category filter.</p>
+    </div>
+  </ng-template>
 </div>
+ 

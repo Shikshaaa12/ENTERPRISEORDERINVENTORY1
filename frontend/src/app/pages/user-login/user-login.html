@@ -1,0 +1,103 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="brand-block">
+      <span class="brand-badge">STYLE • TREND • SHOP</span>
+      <h1>Welcome back to your fashion space.</h1>
+      <p>
+        Login to continue shopping, manage wishlist, track orders and enjoy a
+        premium experience.
+      </p>
+    </div>
+ 
+    <div class="offer-card">
+      <div class="gift-icon">🎁</div>
+      <div>
+        <h3>Enjoy ₹300 off</h3>
+        <p>Plus free shipping on your first order.</p>
+      </div>
+    </div>
+ 
+    <div class="feature-row">
+      <div class="feature-box">
+        <span>✨</span>
+        <p>Premium styles</p>
+      </div>
+      <div class="feature-box">
+        <span>🚚</span>
+        <p>Fast delivery</p>
+      </div>
+      <div class="feature-box">
+        <span>💗</span>
+        <p>Wishlist ready</p>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="login-right">
+    <div class="login-card">
+      <button class="close-btn" (click)="goToHome()">×</button>
+ 
+      <div class="card-header">
+        <div class="gift-box">🎁</div>
+        <h2>Login</h2>
+        <p>Enter your details to continue shopping.</p>
+      </div>
+ 
+      <form class="login-form" (ngSubmit)="loginUser()">
+        <div class="input-group">
+          <label>Email</label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+ 
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+            <button type="button" class="toggle-btn" (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+ 
+        <label class="terms-row">
+          <input
+            type="checkbox"
+            [(ngModel)]="acceptTerms"
+            name="acceptTerms"
+          />
+          <span>
+            By continuing, you agree to our
+            <b>Terms of Use</b> and <b>Privacy Policy</b>.
+          </span>
+        </label>
+ 
+        <button class="login-btn" type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Logging in...' : 'Login' }}
+        </button>
+ 
+        <div class="divider">
+          <span>OR</span>
+        </div>
+ 
+      
+        <p class="help-text">
+          Don’t have an account?
+          <span (click)="goToSignup()">Sign up</span>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+ 

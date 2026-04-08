@@ -1,0 +1,111 @@
+.auth-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+ 
+.auth-popup-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+ 
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+}
+ 
+.top-banner {
+  background: linear-gradient(180deg, #f6ebff 0%, #f9f1ff 100%);
+  text-align: center;
+  padding: 40px 24px 26px;
+}
+ 
+.gift-box {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+ 
+.top-banner h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #4b3f72;
+  font-weight: 700;
+}
+ 
+.popup-body {
+  padding: 28px 24px 30px;
+}
+ 
+.popup-body h3 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+}
+ 
+.subtext {
+  margin: 0 0 22px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.5;
+}
+ 
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+ 
+.login-btn,
+.signup-btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+ 
+.login-btn {
+  border: none;
+  background: #ff3f6c;
+  color: white;
+}
+ 
+.signup-btn {
+  border: 2px solid #ff3f6c;
+  background: white;
+  color: #ff3f6c;
+}
+ 
+.help-text {
+  margin-top: 22px;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+}
+ 
+.help-text span {
+  color: #ff3f6c;
+  font-weight: 700;
+}
+ 

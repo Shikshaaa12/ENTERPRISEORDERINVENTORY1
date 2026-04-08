@@ -1,0 +1,34 @@
+<app-navbar></app-navbar>
+ 
+<div class="wishlist-page">
+  <h2>My Wishlist</h2>
+ 
+  <div *ngIf="wishlistItems.length === 0" class="empty-state">
+    <h3>Your wishlist is empty</h3>
+    <p>Add products to wishlist to see them here.</p>
+    <a routerLink="/products">Continue Shopping</a>
+  </div>
+ 
+  <div *ngIf="wishlistItems.length > 0" class="wishlist-grid">
+    <div class="wishlist-card" *ngFor="let item of wishlistItems; let i = index">
+      <img [src]="item.imageUrl" [alt]="item.name" class="wishlist-image" />
+ 
+      <div class="wishlist-info">
+        <h3>{{ item.name }}</h3>
+        <p class="price">₹ {{ item.price }}</p>
+        <p class="stock">Stock: {{ item.stock }}</p>
+ 
+        <div class="buttons">
+          <button class="bag-btn" (click)="addToBag(item, i)">Add to Bag</button>
+          <button class="remove-btn" (click)="removeFromWishlist(i)">Remove</button>
+     
+      </div>
+    </div>
+  </div>
+</div>
+      <app-auth-required-popup
+  *ngIf="showAuthPopup"
+  (closePopup)="closeAuthPopup()">
+</app-auth-required-popup>
+ 
+        </div>

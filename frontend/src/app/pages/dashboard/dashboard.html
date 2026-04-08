@@ -1,1 +1,25 @@
-<p>dashboard works!</p>
+<app-navbar></app-navbar>
+ 
+<div class="dashboard-page">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>EOM Dashboard</h1>
+      <p>Manage and navigate your enterprise order management frontend with a modern clean interface.</p>
+    </div>
+  </section>
+ 
+  <section class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <h3>{{ stat.label }}</h3>
+      <p>{{ stat.value }}</p>
+    </div>
+  </section>
+ 
+  <section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="quick-grid">
+      <a *ngFor="let item of quickLinks" [routerLink]="item.route">{{ item.label }}</a>
+    </div>
+  </section>
+</div>
+ 

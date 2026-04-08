@@ -1,0 +1,85 @@
+.dashboard-page {
+  min-height: 100vh;
+  background: #f7f8fc;
+  padding: 30px;
+}
+ 
+.hero {
+  background: linear-gradient(135deg, #f08fa6, #8c52ff);
+  color: #fff;
+  padding: 40px;
+  border-radius: 22px;
+  margin-bottom: 24px;
+ 
+  h1 {
+    margin: 0 0 12px;
+    font-size: 40px;
+  }
+ 
+  p {
+    margin: 0;
+    font-size: 16px;
+    max-width: 700px;
+  }
+}
+ 
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+ 
+.stat-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+ 
+  h3 {
+    margin: 0;
+    color: #696b79;
+    font-size: 16px;
+  }
+ 
+  p {
+    margin: 14px 0 0;
+    font-size: 34px;
+    font-weight: 800;
+    color: #282c3f;
+  }
+}
+ 
+.quick-actions {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+ 
+  h2 {
+    margin: 0 0 18px;
+    color: #282c3f;
+  }
+}
+ 
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+ 
+  a {
+    text-decoration: none;
+    background: #f7f8fc;
+    color: #282c3f;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+ 
+  a:hover {
+    background: #ffe4ec;
+    color: #ff3f6c;
+  }
+}
+ 
